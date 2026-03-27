@@ -70,6 +70,7 @@ If the user asks for a distributable artifact, run:
 
 ## Linting And Tooling Notes
 
+- Use the Node version from `.nvmrc` when running project commands. Do not assume the user's default shell Node version matches the repo.
 - ESLint is configured for TypeScript via `@typescript-eslint/parser` and `@typescript-eslint/eslint-plugin`.
 - TypeScript is strict. Keep types explicit where they clarify runtime behavior.
 - The extension is bundled with esbuild and targets Node 20 in the bundle script.

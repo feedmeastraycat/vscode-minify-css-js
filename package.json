@@ -1,0 +1,144 @@
+{
+  "name": "minify-css-js",
+  "displayName": "Minify CSS/JS",
+  "description": "Minify CSS and JavaScript files with robust CSS @import handling.",
+  "version": "0.1.0",
+  "publisher": "feedmeastraycat",
+  "icon": "screenshot.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/feedmeastraycat/vscode-minify-css-js.git"
+  },
+  "homepage": "https://github.com/feedmeastraycat/vscode-minify-css-js",
+  "bugs": {
+    "url": "https://github.com/feedmeastraycat/vscode-minify-css-js/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:minifyCssJs.minifyCurrentFile",
+    "onCommand:minifyCssJs.minifyWorkspace"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist/**",
+    "README.md",
+    "LICENSE",
+    "package.json",
+    "screenshot.png"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "minifyCssJs.minifyCurrentFile",
+        "title": "Minify CSS/JS: Minify Current File"
+      },
+      {
+        "command": "minifyCssJs.minifyWorkspace",
+        "title": "Minify CSS/JS: Minify Workspace Files"
+      }
+    ],
+    "configuration": {
+      "title": "Minify CSS/JS",
+      "properties": {
+        "minifyCssJs.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Optional output directory relative to workspace root. Leave empty to write next to source files."
+        },
+        "minifyCssJs.workspaceInclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/*.css",
+            "**/*.js"
+          ],
+          "description": "Glob patterns used only by Minify Workspace Files to decide which files to search for."
+        },
+        "minifyCssJs.workspaceExclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional glob patterns excluded only by Minify Workspace Files. .min files and node_modules are always excluded."
+        },
+        "minifyCssJs.generateJsSourceMap": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "If exists"
+          ],
+          "enumDescriptions": [
+            "Always generate source maps when minifying JavaScript files.",
+            "Never generate source maps when minifying JavaScript files.",
+            "Generate source maps only if the target .map file already exists."
+          ],
+          "default": "no",
+          "description": "Control source map generation when minifying JavaScript files."
+        },
+        "minifyCssJs.generateCssSourceMap": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "If exists"
+          ],
+          "enumDescriptions": [
+            "Always generate source maps when minifying CSS files.",
+            "Never generate source maps when minifying CSS files.",
+            "Generate source maps only if the target .map file already exists."
+          ],
+          "default": "no",
+          "description": "Control source map generation when minifying CSS files."
+        },
+        "minifyCssJs.cssInlineImports": {
+          "type": "boolean",
+          "default": true,
+          "description": "Inline CSS @import rules before minification."
+        },
+        "minifyCssJs.autoMinifyOnSaveIfMinExists": {
+          "type": "boolean",
+          "default": false,
+          "description": "When saving a CSS/JS file, auto-minify only if the target .min file already exists."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js",
+    "package": "vsce package",
+    "build": "npm run typecheck && npm run bundle && npm run package",
+    "watch": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js --watch",
+    "lint": "eslint src --ext .ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.2",
+    "@typescript-eslint/parser": "^8.57.2",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.25.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.2",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "cssnano": "^7.0.6",
+    "postcss": "^8.4.35",
+    "postcss-import": "^16.1.0",
+    "terser": "^5.27.1"
+  }
+}
